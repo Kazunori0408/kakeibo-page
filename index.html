@@ -1,142 +1,146 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f7f2" />
-    <title>くらしの家計簿</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="index.js" defer></script>
-  </head>
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="くらしの家計簿 ホーム">
-          <span class="brand-mark" aria-hidden="true">暮</span>
-          <span>くらしの家計簿</span>
-        </a>
-        <p class="topbar-note">毎日の記録を、心地よい暮らしに。</p>
-      </header>
 
-      <main>
-        <section class="welcome">
-          <div>
-            <p class="eyebrow">YOUR MONEY, YOUR PACE</p>
-            <h1>お金の流れを、<span>見える化。</span></h1>
-            <p class="welcome-copy">収入と支出を記録して、毎日の暮らしを整えましょう。</p>
-          </div>
-          <div class="month-picker">
-            <label for="month-filter">表示する月</label>
-            <input id="month-filter" type="month" />
-          </div>
-        </section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7f2" />
+  <title>シンプルな家計簿アプリ</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="index.js" defer></script>
+</head>
 
-        <section class="summary-grid" aria-label="月の集計">
-          <article class="summary-card balance-card">
-            <div class="summary-heading">
-              <span class="summary-icon balance-icon" aria-hidden="true">↗</span>
-              <span>今月の収支</span>
-            </div>
-            <p class="summary-amount" id="balance-total">¥0</p>
-            <p class="summary-caption">収入 − 支出</p>
-          </article>
-          <article class="summary-card">
-            <div class="summary-heading">
-              <span class="summary-icon income-icon" aria-hidden="true">＋</span>
-              <span>今月の収入</span>
-            </div>
-            <p class="summary-amount" id="income-total">¥0</p>
-            <p class="summary-caption">入ってきたお金</p>
-          </article>
-          <article class="summary-card">
-            <div class="summary-heading">
-              <span class="summary-icon expense-icon" aria-hidden="true">−</span>
-              <span>今月の支出</span>
-            </div>
-            <p class="summary-amount" id="expense-total">¥0</p>
-            <p class="summary-caption">使ったお金</p>
-          </article>
-        </section>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="くらしの家計簿 ホーム">
+        <span class="brand-mark" aria-hidden="true">暮</span>
+        <span>くらしの家計簿</span>
+      </a>
+      <p class="topbar-note">毎日の記録を、心地よい暮らしに。</p>
+    </header>
 
-        <div class="content-grid">
-          <section class="panel entry-panel" aria-labelledby="entry-title">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">NEW RECORD</p>
-                <h2 id="entry-title">家計簿をつける</h2>
-              </div>
-              <span class="heading-decoration" aria-hidden="true">✳</span>
-            </div>
-
-            <form id="entry-form">
-              <fieldset class="type-switch">
-                <legend class="sr-only">記録の種類</legend>
-                <label class="type-option is-selected" data-type="expense">
-                  <input type="radio" name="type" value="expense" checked />
-                  <span aria-hidden="true">−</span> 支出
-                </label>
-                <label class="type-option" data-type="income">
-                  <input type="radio" name="type" value="income" />
-                  <span aria-hidden="true">＋</span> 収入
-                </label>
-              </fieldset>
-
-              <div class="field">
-                <label for="amount">金額</label>
-                <div class="amount-input">
-                  <span aria-hidden="true">¥</span>
-                  <input id="amount" name="amount" type="number" min="1" step="1" placeholder="0" required inputmode="numeric" />
-                </div>
-              </div>
-
-              <div class="field-row">
-                <div class="field">
-                  <label for="category">カテゴリ</label>
-                  <select id="category" name="category" required></select>
-                </div>
-                <div class="field">
-                  <label for="date">日付</label>
-                  <input id="date" name="date" type="date" required />
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="memo">メモ <span class="optional">任意</span></label>
-                <input id="memo" name="memo" type="text" maxlength="60" placeholder="例：スーパーで食材" />
-              </div>
-
-              <button class="submit-button" type="submit">
-                <span aria-hidden="true">＋</span> 記録を追加
-              </button>
-              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-            </form>
-          </section>
-
-          <section class="panel history-panel" aria-labelledby="history-title">
-            <div class="history-heading">
-              <div>
-                <p class="eyebrow">YOUR ACTIVITY</p>
-                <h2 id="history-title">入出金の履歴</h2>
-              </div>
-              <span class="record-count" id="record-count">0件</span>
-            </div>
-            <div class="history-columns" aria-hidden="true">
-              <span>内容</span>
-              <span>日付</span>
-              <span class="align-right">金額</span>
-            </div>
-            <ul class="transaction-list" id="transaction-list" aria-live="polite"></ul>
-            <div class="empty-state" id="empty-state">
-              <span class="empty-icon" aria-hidden="true">✳</span>
-              <p class="empty-title">まだ記録がありません</p>
-              <p>最初の収入や支出を記録してみましょう。</p>
-            </div>
-            <p class="storage-note"><span aria-hidden="true">●</span> 記録はこのブラウザに保存されます</p>
-          </section>
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR MONEY, YOUR PACE</p>
+          <h1>お金の流れを、<span>見える化。</span></h1>
+          <p class="welcome-copy">収入と支出を記録して、毎日の暮らしを整えましょう。</p>
         </div>
-      </main>
+        <div class="month-picker">
+          <label for="month-filter">表示する月</label>
+          <input id="month-filter" type="month" />
+        </div>
+      </section>
 
-      <footer>小さな記録が、明日の安心につながります。</footer>
-    </div>
-  </body>
+      <section class="summary-grid" aria-label="月の集計">
+        <article class="summary-card balance-card">
+          <div class="summary-heading">
+            <span class="summary-icon balance-icon" aria-hidden="true">↗</span>
+            <span>今月の収支</span>
+          </div>
+          <p class="summary-amount" id="balance-total">¥0</p>
+          <p class="summary-caption">収入 − 支出</p>
+        </article>
+        <article class="summary-card">
+          <div class="summary-heading">
+            <span class="summary-icon income-icon" aria-hidden="true">＋</span>
+            <span>今月の収入</span>
+          </div>
+          <p class="summary-amount" id="income-total">¥0</p>
+          <p class="summary-caption">入ってきたお金</p>
+        </article>
+        <article class="summary-card">
+          <div class="summary-heading">
+            <span class="summary-icon expense-icon" aria-hidden="true">−</span>
+            <span>今月の支出</span>
+          </div>
+          <p class="summary-amount" id="expense-total">¥0</p>
+          <p class="summary-caption">使ったお金</p>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel entry-panel" aria-labelledby="entry-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">NEW RECORD</p>
+              <h2 id="entry-title">家計簿をつける</h2>
+            </div>
+            <span class="heading-decoration" aria-hidden="true">✳</span>
+          </div>
+
+          <form id="entry-form">
+            <fieldset class="type-switch">
+              <legend class="sr-only">記録の種類</legend>
+              <label class="type-option is-selected" data-type="expense">
+                <input type="radio" name="type" value="expense" checked />
+                <span aria-hidden="true">−</span> 支出
+              </label>
+              <label class="type-option" data-type="income">
+                <input type="radio" name="type" value="income" />
+                <span aria-hidden="true">＋</span> 収入
+              </label>
+            </fieldset>
+
+            <div class="field">
+              <label for="amount">金額</label>
+              <div class="amount-input">
+                <span aria-hidden="true">¥</span>
+                <input id="amount" name="amount" type="number" min="1" step="1" placeholder="0" required
+                  inputmode="numeric" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="category">カテゴリ</label>
+                <select id="category" name="category" required></select>
+              </div>
+              <div class="field">
+                <label for="date">日付</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="memo">メモ <span class="optional">任意</span></label>
+              <input id="memo" name="memo" type="text" maxlength="60" placeholder="例：スーパーで食材" />
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span aria-hidden="true">＋</span> 記録を追加
+            </button>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="history-title">
+          <div class="history-heading">
+            <div>
+              <p class="eyebrow">YOUR ACTIVITY</p>
+              <h2 id="history-title">入出金の履歴</h2>
+            </div>
+            <span class="record-count" id="record-count">0件</span>
+          </div>
+          <div class="history-columns" aria-hidden="true">
+            <span>内容</span>
+            <span>日付</span>
+            <span class="align-right">金額</span>
+          </div>
+          <ul class="transaction-list" id="transaction-list" aria-live="polite"></ul>
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <p class="empty-title">まだ記録がありません</p>
+            <p>最初の収入や支出を記録してみましょう。</p>
+          </div>
+          <p class="storage-note"><span aria-hidden="true">●</span> 記録はこのブラウザに保存されます</p>
+        </section>
+      </div>
+    </main>
+
+    <footer>小さな記録が、明日の安心につながります。</footer>
+  </div>
+</body>
+
 </html>
